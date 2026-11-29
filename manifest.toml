@@ -1,5 +1,6 @@
 [bundle]
-name = "videoland-patches"
+name = "spectyy-patches"
 author = "Spectyy"
-description = "Hide ads and disable tracking in Videoland (phone and Android TV)"
+description = "Patches for Android apps that the official Reseam bundle doesn't cover, starting with Videoland"
+license = "GPL-3.0-or-later"
 format_version = 1

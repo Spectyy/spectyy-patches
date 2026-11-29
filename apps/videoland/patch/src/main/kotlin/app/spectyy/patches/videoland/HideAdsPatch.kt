@@ -1,7 +1,7 @@
 // Ported from the Morphe "Hide ads" patches for Videoland (Android and Android TV) by
 // Dutch App Patches (https://gitlab.com/johninnld/nl-morphe-patches), GPL-3.0-or-later.
 
-package app.videoland.patches
+package app.spectyy.patches.videoland
 
 import app.reseam.patch.after
 import app.reseam.patch.alwaysReturn

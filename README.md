@@ -1,30 +1,33 @@
-# Videoland patches for Reseam
+<h1 align="center">spectyy-patches</h1>
 
-[Reseam](https://reseam.app) patches for **Videoland** (`nl.rtl.videoland.v2`), for both the phone/tablet build and the Android TV build.
+<p align="center">A <a href="https://reseam.app">Reseam</a> patch bundle for Android apps that the official bundle doesn't cover.</p>
 
-**Add to Reseam Manager:** <https://reseam.app/add/?url=https%3A%2F%2Fgithub.com%2FSpectyy%2Fvideoland-patches>
+<p align="center"><a href="https://reseam.app/add/?url=https%3A%2F%2Fgithub.com%2FSpectyy%2Fspectyy-patches"><b>Add to Reseam Manager</b></a></p>
+
+The link opens Reseam Manager, which shows the bundle's apps, patches and signing key before adding it. Without Reseam Manager, it opens a page with the steps.
 
 ## Patches
 
+### `nl.rtl.videoland.v2` 1.119.2 (Videoland, phone/tablet and Android TV)
+
 | Patch | What it does |
 |---|---|
-| **Hide ads** | Stops pre-roll, mid-roll, pause and banner ads. Live channels play without Yospace ad insertion where the channel has a fallback stream. |
-| **Disable tracking** | Turns off Tealium, Snowplow, NPAW, New Relic, the advertising ID, and Firebase and Facebook measurement. On phones it also covers Salesforce analytics and Usabilla events. |
+| Hide ads | Stops pre-roll, mid-roll, pause and banner ads. Live channels play without Yospace ad insertion where the channel has a fallback stream. |
+| Disable tracking | Turns off Tealium, Snowplow, NPAW, New Relic, the advertising ID, and Firebase and Facebook measurement. On phones it also covers Salesforce analytics and Usabilla events. |
 
-Both patches are on by default.
-
-## Tested
-
-| Build | Version | Result |
-|---|---|---|
-| Android TV | 1.119.2 (1638) | Patched, installed on an NVIDIA SHIELD, paired, played with no ads |
-| Phone/tablet | 1.119.2 (1637) | Patched; every hook confirmed in the decompiled output. Not yet run on a device. |
+Tested: the Android TV build (versionCode 1638) was patched, installed on an NVIDIA SHIELD, paired, and played videos with no ads. The phone build (1637) applies cleanly, and every hook was checked in the decompiled output.
 
 The patches find their code by Bedrock Streaming class names and the strings each method loads, not by obfuscated method names. That way one patch covers both builds and can keep working across app updates. If a target stops matching after an update, Reseam reports which one.
 
-## How Videoland shows ads
+A patched app is signed with a different key, so it can't update the Play Store version. Uninstall that first, or add Change package name from the official bundle to install it alongside. Disable Play Store updates keeps the app on the patched version.
 
-The player uses Bedrock Streaming's own ad engine (`com.bedrockstreaming.feature.adengine`). Videoland's video API attaches an ad request to each video. The app fetches a VMAP from it, resolves the VAST ads it lists, and plays them before or inside the stream. Depending on remote config (`playerAdsLoaderEnabled`), the ads play through ExoPlayer's AdsLoader or as separate items queued before the content. The number of ads is decided by the ad server. **Hide ads** blocks both routes where they request ads, and also turns off pause ads, L-banners and Yospace DAI.
+## Signing key
+
+Releases are signed with this public key. Reseam Manager shows it when you add the bundle.
+
+```text
+b94d87c9eefc7d93013cc22bbb3df23800d43f3cdcef94303094f7baacd7573e
+```
 
 ## Build
 
@@ -32,11 +35,11 @@ You need JDK 17, the Android SDK (`ANDROID_HOME`), the [`reseam` CLI](https://re
 
 ```shell
 ./gradlew bundle
-reseam patch videoland.apkm --bundle build/reseam/videoland-patches.reseam --trust <public key> --output videoland-patched.apks
+reseam patch app.apkm --bundle build/reseam/spectyy-patches.reseam --trust <public key> --output patched.apks
 ```
 
 ## Credits and license
 
-**Hide ads** and **Disable tracking** are ports of the Morphe patches for Videoland by [Dutch App Patches](https://gitlab.com/johninnld/nl-morphe-patches). The port is licensed GPL-3.0-or-later, the same as the original; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+The Videoland patches are ports of the Morphe patches by [Dutch App Patches](https://gitlab.com/johninnld/nl-morphe-patches). This bundle is licensed GPL-3.0-or-later; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-This project is not affiliated with Videoland, RTL, Bedrock Streaming or Reseam.
+This project is not affiliated with the publishers of the apps it patches, or with Reseam.

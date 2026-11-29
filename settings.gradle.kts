@@ -15,4 +15,4 @@ plugins {
     id("app.reseam.workspace") version "1.2.1"
 }
 
-rootProject.name = "videoland-patches"
+rootProject.name = "spectyy-patches"

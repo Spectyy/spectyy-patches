@@ -1,1 +1,1 @@
-reseamStrings { objectName = "app.videoland.patches.VideolandPatchStrings" }
+reseamStrings { objectName = "app.spectyy.patches.videoland.VideolandPatchStrings" }

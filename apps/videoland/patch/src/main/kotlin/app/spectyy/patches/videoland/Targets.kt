@@ -1,4 +1,4 @@
-package app.videoland.patches
+package app.spectyy.patches.videoland
 
 import app.reseam.patch.Type
 import app.reseam.patch.dex.AccessFlags
