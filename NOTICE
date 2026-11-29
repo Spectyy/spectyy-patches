@@ -1,0 +1,10 @@
+videoland-patches
+=================
+
+"Hide ads" and "Disable tracking" are ports of the Morphe patches for Videoland
+(Android and Android TV) from Dutch App Patches, licensed under GPL-3.0-or-later.
+Source: https://gitlab.com/johninnld/nl-morphe-patches (mirror: https://github.com/Jonas8274/Dutch-App-Patches)
+
+The port replaces the build-pinned method names and instruction counts of the
+originals with Reseam targets described by class name, shape and loaded strings,
+so one patch covers both the phone (1637) and Android TV (1638) builds.

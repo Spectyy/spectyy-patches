@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_ads">Hide ads</string>
+    <string name="hide_ads_description">Stops pre-roll, mid-roll, pause and banner ads, and plays live channels without Yospace ad insertion where a fallback stream exists.</string>
+    <string name="disable_tracking">Disable tracking</string>
+    <string name="disable_tracking_description">Turns off Tealium, Snowplow, NPAW, New Relic, the advertising ID, and Firebase and Facebook measurement.</string>
+</resources>

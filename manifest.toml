@@ -1,0 +1,5 @@
+[bundle]
+name = "videoland-patches"
+author = "Spectyy"
+description = "Hide ads and disable tracking in Videoland (phone and Android TV)"
+format_version = 1
